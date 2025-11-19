@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Swine Viral Diseases II — Infographic</title>
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Lucide icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+  body { font-family: 'Inter', sans-serif; background:#f4f7fa; }
+  .card { transition:0.25s; cursor:pointer; }
+  .card:hover { transform:translateY(-3px); box-shadow:0 10px 20px rgba(0,0,0,0.08); }
+  .details { max-height:0; overflow:hidden; transition:max-height 0.35s ease; }
+  .rotate { transition:0.3s; }
+</style>
+</head>
+
+<body class="p-6">
+
+<div class="max-w-4xl mx-auto">
+
+<header class="text-center mb-8 bg-white p-6 rounded-2xl shadow">
+  <h1 class="text-3xl font-bold text-gray-800">Swine Viral Diseases II</h1>
+  <p class="text-gray-600 mt-2">Concise clickable infographic • Option A (3 major sections)</p>
+</header>
+
+<div class="space-y-6">
+
+<!-- SECTION 1 -->
+<div class="card bg-white rounded-2xl shadow" onclick="toggle('sec1')">
+  <div class="p-5 bg-sky-100 flex justify-between items-center">
+    <h2 class="text-xl font-semibold text-sky-700 flex items-center gap-2">
+      <i data-lucide="wind"></i> Enteric & Respiratory Coronaviruses
+    </h2>
+    <i id="icon-sec1" data-lucide="chevrons-down" class="rotate text-sky-700"></i>
+  </div>
+
+  <div id="sec1" class="details bg-gray-50 p-5 text-gray-700">
+    <ul class="list-disc list-inside text-sm space-y-2">
+      <li><strong>TGE:</strong> Severe watery diarrhea, dehydration, high mortality in neonates; villous atrophy of SI.</li>
+      <li><strong>PRCV:</strong> Respiratory tropism, mild signs; serologically cross-reactive with TGE.</li>
+      <li><strong>Transmission:</strong> Fecal–oral route (TGE), aerosols (PRCV), fomites.</li>
+      <li><strong>Diagnosis:</strong> RT-PCR, antigen ELISA, histopathology.</li>
+      <li><strong>Control:</strong> All-in/all-out, strict hygiene, rodent control, biosecurity.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="card bg-white rounded-2xl shadow" onclick="toggle('sec2')">
+  <div class="p-5 bg-amber-100 flex justify-between items-center">
+    <h2 class="text-xl font-semibold text-amber-700 flex items-center gap-2">
+      <i data-lucide="scan-line"></i> Vesicular Diseases
+    </h2>
+    <i id="icon-sec2" data-lucide="chevrons-down" class="rotate text-amber-700"></i>
+  </div>
+
+  <div id="sec2" class="details bg-gray-50 p-5 text-gray-700">
+    <ul class="list-disc list-inside text-sm space-y-2">
+      <li><strong>Overview:</strong> Cause vesicles/erosions clinically indistinguishable from FMD → immediate differential.</li>
+      <li><strong>VES:</strong> Calicivirus; historically linked to marine mammal reservoirs; eradicated but regulated.</li>
+      <li><strong>SVD:</strong> Enterovirus; very stable in environment; mild clinical disease.</li>
+      <li><strong>Key signs:</strong> Snout, mouth, coronary band vesicles; lameness; decreased feed intake.</li>
+      <li><strong>Diagnosis:</strong> PCR, virus isolation; mandatory reporting for vesicular diseases.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="card bg-white rounded-2xl shadow" onclick="toggle('sec3')">
+  <div class="p-5 bg-teal-100 flex justify-between items-center">
+    <h2 class="text-xl font-semibold text-teal-700 flex items-center gap-2">
+      <i data-lucide="alert-triangle"></i> Reproductive Failure Viruses
+    </h2>
+    <i id="icon-sec3" data-lucide="chevrons-down" class="rotate text-teal-700"></i>
+  </div>
+
+  <div id="sec3" class="details bg-gray-50 p-5 text-gray-700">
+    <ul class="list-disc list-inside text-sm space-y-2">
+      <li><strong>Porcine Parvovirus (PPV):</strong> SMEDI syndrome (stillbirth, mummification, embryonic death, infertility); prolonged environmental persistence.</li>
+      <li><strong>Pseudorabies (Aujeszky’s disease):</strong> Alphaherpesvirus; neurologic + respiratory + reproductive disease; high mortality in piglets.</li>
+      <li><strong>Classical Swine Fever (CSF):</strong> Pestivirus; fever, hemorrhages, leukopenia, abortions; highly contagious and notifiable.</li>
+      <li><strong>Transmission:</strong> Placental, oronasal, fomites; for CSF: contaminated pork products.</li>
+      <li><strong>Diagnosis:</strong> PCR, serology, virus isolation; CSF requires official confirmation.</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+lucide.createIcons();
+
+function toggle(id){
+  const panel = document.getElementById(id);
+  const icon = document.getElementById('icon-'+id);
+  if(panel.style.maxHeight){
+    panel.style.maxHeight = null;
+    icon.style.transform = "rotate(0deg)";
+  } else {
+    panel.style.maxHeight = panel.scrollHeight + "px";
+    icon.style.transform = "rotate(180deg)";
+  }
+}
+</script>
+
+</body>
+</html>
